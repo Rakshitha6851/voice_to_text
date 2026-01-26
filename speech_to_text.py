@@ -1,4 +1,4 @@
-import whisper
+from faster_whisper import WhisperModel
 import os
 import subprocess
 
@@ -15,7 +15,7 @@ def audio_to_text(audio_path):
     if not os.path.exists(audio_path):
         raise FileNotFoundError(f"Audio file not found: {audio_path}")
 
-    model = whisper.load_model("base")
-    result = model.transcribe(audio_path)
-
-    return result["text"]
+    model = WhisperModel("base", compute_type="int8")
+    segments, info = model.transcribe(audio_path)
+    text = " ".join(segment.text for segment in segments)
+    return text["text"]
