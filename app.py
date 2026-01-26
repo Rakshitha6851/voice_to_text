@@ -90,7 +90,7 @@ def add_bg_from_local(image_file):
         unsafe_allow_html=True
     )
 
-add_bg_from_local(r"C:\Users\lucky\Downloads\Copilot_20260122_195707.png")
+add_bg_from_local(r"background.png")
 
 # ================= QUIZ STYLING =================
 st.markdown(
