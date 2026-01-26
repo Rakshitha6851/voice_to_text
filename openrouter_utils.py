@@ -11,11 +11,12 @@ def call_openrouter(prompt, max_tokens=800):
         return "❌ OpenRouter API key not configured. Please set OPENROUTER_API_KEY."
 
     headers = {
-        "Authorization": f"Bearer {OPENROUTER_API_KEY}",
-        "Content-Type": "application/json",
-        "HTTP-Referer": "https://github.com",
-        "X-Title": "Lecture Voice-to-Notes Generator"
-    }
+    "Authorization": f"Bearer {OPENROUTER_API_KEY}",
+    "Content-Type": "application/json",
+    "HTTP-Referer": "https://github.com/yourusername/lecture-voice-to-notes-generator",
+    "X-Title": "Lecture Voice-to-Notes Generator"
+}
+
 
     payload = {
         "model": MODEL,
