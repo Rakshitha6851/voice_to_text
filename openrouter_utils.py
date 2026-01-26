@@ -3,47 +3,33 @@ import requests
 
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 
-if not OPENROUTER_API_KEY:
-    raise RuntimeError("OPENROUTER_API_KEY not set")
+API_URL = "https://openrouter.ai/api/v1/chat/completions"
+MODEL = "mistralai/mistral-7b-instruct"
 
-HEADERS = {
-    "Authorization": f"Bearer {OPENROUTER_API_KEY}",
-    "Content-Type": "application/json",
-    "HTTP-Referer": "http://localhost",
-    "X-Title": "Lecture Voice-to-Notes Generator"
-}
+def call_openrouter(prompt, max_tokens=800):
+    if not OPENROUTER_API_KEY:
+        return "❌ OpenRouter API key not configured. Please set OPENROUTER_API_KEY."
 
-def call_openrouter(prompt, model="openai/gpt-3.5-turbo", max_tokens=600):
-    url = "https://openrouter.ai/api/v1/chat/completions"
-
-    payload = {
-        "model": model,
-        "messages": [
-            {
-                "role": "system",
-                "content": (
-                    "You are an academic assistant. "
-                    "Preserve original meaning. "
-                    "Do not hallucinate or add new facts."
-                )
-            },
-            {
-                "role": "user",
-                "content": prompt
-            }
-        ],
-        "temperature": 0.2,
-        "max_tokens": max_tokens
+    headers = {
+        "Authorization": f"Bearer {OPENROUTER_API_KEY}",
+        "Content-Type": "application/json",
+        "HTTP-Referer": "https://github.com",
+        "X-Title": "Lecture Voice-to-Notes Generator"
     }
 
-    response = requests.post(url, headers=HEADERS, json=payload, timeout=60)
+    payload = {
+        "model": MODEL,
+        "messages": [
+            {"role": "user", "content": prompt}
+        ],
+        "max_tokens": max_tokens,
+        "temperature": 0.3
+    }
 
-    # Helpful debug if it fails again
-    if response.status_code == 401:
-        raise RuntimeError(
-            "401 Unauthorized: Check OPENROUTER_API_KEY, "
-            "restart terminal, and verify key visibility."
-        )
+    try:
+        response = requests.post(API_URL, headers=headers, json=payload, timeout=30)
+        response.raise_for_status()
+        return response.json()["choices"][0]["message"]["content"]
 
-    response.raise_for_status()
-    return response.json()["choices"][0]["message"]["content"].strip()
+    except requests.exceptions.RequestException as e:
+        return f"⚠️ AI service temporarily unavailable. Please try again.\n\nDetails: {e}"
