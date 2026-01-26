@@ -6,3 +6,4 @@ regex
 requests
 python-docx
 reportlab
+faster-whisper
