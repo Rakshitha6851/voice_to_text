@@ -1,4 +1,5 @@
 import re
+import streamlit as st
 from difflib import SequenceMatcher
 
 # Common ML / DS term corrections
@@ -21,6 +22,7 @@ def correct_terms(sentence):
 def similarity(a, b):
     return SequenceMatcher(None, a, b).ratio()
 
+@st.cache_data
 def analyze_and_clean_text(text):
     # 1. Normalize spacing (DO NOT lowercase whole text permanently)
     text = re.sub(r"\s+", " ", text).strip()

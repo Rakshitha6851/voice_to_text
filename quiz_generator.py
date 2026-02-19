@@ -1,4 +1,5 @@
 import re
+import streamlit as st
 from openrouter_utils import call_openrouter
 
 
@@ -21,6 +22,7 @@ def format_quiz_output(raw_text):
     return raw_text.strip()
 
 
+@st.cache_data
 def generate_quiz(summary_text):
     prompt = f"""
     You are an experienced university examiner.
@@ -63,6 +65,7 @@ def generate_quiz(summary_text):
     return raw_output
 
 
+@st.cache_data
 def generate_flashcards(summary_text):
     """
     Generate flashcards using OpenRouter

@@ -1,5 +1,7 @@
+import streamlit as st
 from openrouter_utils import call_openrouter
 
+@st.cache_data
 def structured_summarize(sentences):
     text = " ".join(sentences)
 
