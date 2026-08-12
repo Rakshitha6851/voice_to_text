@@ -21,7 +21,7 @@ st.markdown(
 
     /* ================= FORCE ALL TEXT LIGHT ================= */
    .stApp * {
-    color: #0f172a !important; 
+    color: #ef1a84 !important; 
     font-weight: 500;
 }
 
